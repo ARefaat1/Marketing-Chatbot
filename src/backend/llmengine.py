@@ -22,7 +22,7 @@ def get_llm():
     
     # Initialize Gemini Pro
     llm = ChatGoogleGenerativeAI(
-        model="gemini-flash2.5", 
+        model="gemini-2.5-flash", 
         google_api_key=api_key,
         temperature=0.7 # 0.0 is strict, 1.0 is creative. 0.7 is good for marketing.
     )
