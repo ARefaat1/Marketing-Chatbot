@@ -3,16 +3,16 @@ from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import SystemMessage
 
-current_dir = os.path.dirname(os.path.abspath('src/backend'))
+current_dir = os.path.dirname(os.path.abspath(__file__))
 parent_dir = os.path.dirname(current_dir)
-env_path = os.path.join(parent_dir, '.env.txt')
+env_path = os.path.join(current_dir,'.env.txt')
 
 # Load the file
 load_dotenv(dotenv_path=env_path)
  
 def get_api_key():
     """Helper to check if key exists."""
-    return os.getenv("GOOGLE_API_KEY")
+    return os.getenv("GOOGLE_GENAI_API_KEY")
 
 def get_llm():
     """Initializes the Gemini Model."""

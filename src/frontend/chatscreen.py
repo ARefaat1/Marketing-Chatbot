@@ -7,10 +7,10 @@ def render_chat_screen():
     st.title("📢 Al-Mosawwaq Al-Zaki")
     st.caption("Your AI Marketing Consultant powered by Gemini")
 
-    # # 1. Check for API Key
-    # if not get_api_key() or "Paste_Your" in get_api_key():
-    #     st.error("🚨 API Key missing! Please put your key in 'src/.env.txt'")
-    #     st.stop()
+    # 1. Check for API Key
+    if not get_api_key() or "Paste_Your" in get_api_key():
+        st.error("🚨 API Key missing! Please put your key in 'src/.env.txt'")
+        st.stop()
 
     # 2. Initialize Chat History in Session State
     if "messages" not in st.session_state:
