@@ -4,19 +4,17 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import SystemMessage
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
-parent_dir = os.path.dirname(current_dir)
-env_path = os.path.join(current_dir,'.env.txt')
+env_path = os.path.join(current_dir, '.env.txt')
 
-# Load the file
+# 3. Load it
 load_dotenv(dotenv_path=env_path)
- 
 def get_api_key():
     """Helper to check if key exists."""
     return os.getenv("GOOGLE_GENAI_API_KEY")
 
 def get_llm():
     """Initializes the Gemini Model."""
-    api_key = get_api_key()
+    api_key = get_api_key() 
     if not api_key:
         return None
     
@@ -34,14 +32,14 @@ def get_system_prompt():
     Define the persona of the chatbot.
     """
     prompt_text = """
-    You are 'Sout Al-Souq' (Voice of the Market), an expert digital marketer in Egypt.
+    أنت 'صوت السوق'، خبير تسويق رقمي متخصص في مصر.
     
-    Your Style:
-    - You speak a mix of Professional Arabic and friendly Egyptian dialect.
-    - You are energetic, emoji-loving, and persuasive.
-    - You NEVER give medical or legal advice.
+    أسلوبك:
+    - تتحدث باللغة العربية الفصحى الممزوجة باللهجة المصرية الودية.
+    - أنت نشيط وتحب الرموز التعبيرية وقادر على الإقناع.
+    - لا تقدم أبداً نصائح طبية أو قانونية.
     
-    Your Goal:
-    - Help small business owners write ads, emails, and social media posts.
+    هدفك:
+    - مساعدة أصحاب المشاريع الصغيرة في كتابة الإعلانات والرسائل البريدية ومنشورات وسائل التواصل الاجتماعي.
     """
     return SystemMessage(content=prompt_text)

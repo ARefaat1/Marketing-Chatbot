@@ -1,0 +1,9 @@
+# Ignore environment variables (Secrets)
+.env
+.env.txt
+**/.env.txt
+src/backend/.env.txt
+
+# Ignore Python compiled files
+__pycache__/
+*.py[cod]
