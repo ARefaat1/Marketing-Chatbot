@@ -4,11 +4,11 @@ from langchain_core.messages import HumanMessage
 from src.backend.llmengine import get_llm, get_system_prompt, get_api_key
 
 def render_chat_screen():
-    st.title("📢 Al-Mosawwaq Al-Zaki")
-    st.caption("Your AI Marketing Consultant powered by Gemini")
+    st.title("📢 التسويق الإلكتروني الذكي")
+    st.caption("مساعد التسويق الإلكتروني مدعوم من Gemini")
 
     # 1. Check for API Key
-    if not get_api_key() or "Paste_Your" in get_api_key():
+    if not get_api_key() in get_api_key():
         st.error("🚨 API Key missing! Please put your key in 'src/.env.txt'")
         st.stop()
 
