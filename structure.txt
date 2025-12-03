@@ -1,8 +1,8 @@
 ProjectFolder/
   ├── main.py
   └── src/
-      |--- .env.txt
       ├── backend/
       │     └── llmengine.py
+      |     |__ .env.txt
       └── frontend/
             └── chatscreen.py
